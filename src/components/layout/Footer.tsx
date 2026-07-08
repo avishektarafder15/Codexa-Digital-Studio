@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUp, Dribbble, Github, Instagram, Linkedin, Twitter } from "lucide-react";
 import { nav } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -18,7 +19,7 @@ const socials = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-line pt-20">
-      <div className="orb -top-40 left-1/2 h-[420px] w-[420px] -translate-x-1/2 bg-violet/30" />
+      <div className="orb -top-52 left-1/2 h-[360px] w-[360px] -translate-x-1/2 bg-royal/12" />
       <div className="container relative">
         <Reveal className="flex flex-col items-center gap-6 pb-16 text-center">
           <p className="eyebrow">Let&apos;s build</p>
@@ -38,10 +39,13 @@ export function Footer() {
 
         <div className="grid gap-10 border-t border-line py-14 md:grid-cols-[1.5fr_1fr_1fr]">
           <div className="flex flex-col gap-4">
-            <span className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-grad-brand font-bold text-white shadow-glow">C</span>
-              <span className="text-lg font-semibold text-ink">{site.name}</span>
-            </span>
+            <Image
+              src="/img/logo-full.png"
+              alt={site.name}
+              width={1623}
+              height={531}
+              className="h-11 w-auto self-start"
+            />
             <p className="max-w-xs text-sm text-muted">{site.tagline} Premium websites, designed &amp; built to convert.</p>
           </div>
 

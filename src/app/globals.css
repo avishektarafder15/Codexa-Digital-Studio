@@ -3,10 +3,10 @@
 @tailwind utilities;
 
 :root {
-  --paper: #f5f4ff;
-  --brand: #7c3aed;
-  --brand-2: #3b82f6;
-  --brand-3: #06b6d4;
+  --paper: #faf4ef;
+  --brand: #a01b3f;
+  --brand-2: #de4a3e;
+  --brand-3: #f2911e;
 }
 
 * { min-width: 0; }
@@ -19,7 +19,7 @@ html {
 
 body {
   background: var(--paper);
-  color: #141334;
+  color: #1f1016;
   overflow-x: hidden;
   font-feature-settings: "ss01", "cv01";
 }
@@ -31,14 +31,14 @@ body {
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.22);
-  color: #141334;
+  background: rgba(160, 27, 63, 0.20);
+  color: #1f1016;
 }
 
 ::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: #ece9ff; }
+::-webkit-scrollbar-track { background: #f0e6de; }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#7c3aed, #3b82f6);
+  background: linear-gradient(#a01b3f, #f2911e);
   border-radius: 99px;
 }
 
@@ -49,11 +49,11 @@ body {
     backdrop-filter: blur(18px) saturate(1.4);
     -webkit-backdrop-filter: blur(18px) saturate(1.4);
     border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 24px 60px -34px rgba(70, 40, 140, 0.4);
+    box-shadow: 0 24px 60px -34px rgba(90, 30, 45, 0.35);
   }
 
   .glass-tint {
-    background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(238, 236, 255, 0.4));
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.7), rgba(255, 244, 239, 0.5));
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.75);
@@ -67,7 +67,7 @@ body {
     inset: 0;
     padding: 1.5px;
     border-radius: inherit;
-    background: linear-gradient(130deg, #a855f7, #3b82f6 45%, #06b6d4);
+    background: linear-gradient(130deg, #c42a54, #de4a3e 45%, #f2911e);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
@@ -78,7 +78,7 @@ body {
   .grad-border:hover::before { opacity: 1; }
 
   .text-gradient {
-    background: linear-gradient(115deg, #7c3aed 0%, #ec4899 35%, #3b82f6 70%, #06b6d4 100%);
+    background: linear-gradient(115deg, #a01b3f 0%, #e85c6a 35%, #de4a3e 65%, #f2911e 100%);
     background-size: 200% auto;
     -webkit-background-clip: text;
     background-clip: text;
@@ -86,7 +86,7 @@ body {
   }
 
   .text-gradient-brand {
-    background: linear-gradient(120deg, #7c3aed, #3b82f6 50%, #06b6d4);
+    background: linear-gradient(120deg, #a01b3f, #de4a3e 50%, #f2911e);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -94,7 +94,7 @@ body {
 
   .text-outline {
     color: transparent;
-    -webkit-text-stroke: 1.5px rgba(20, 19, 52, 0.18);
+    -webkit-text-stroke: 1.5px rgba(90, 20, 40, 0.2);
   }
 
   .eyebrow {

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav } from "@/lib/content";
@@ -34,11 +35,15 @@ export function Navbar() {
             scrolled ? "glass shadow-card" : "bg-transparent"
           )}
         >
-          <Link href="#hero" className="flex items-center gap-2.5" data-cursor>
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-grad-brand text-sm font-bold text-white shadow-glow">
-              C
-            </span>
-            <span className="text-base font-semibold tracking-tight text-ink">{site.name}</span>
+          <Link href="#hero" className="flex items-center" data-cursor aria-label={site.name}>
+            <Image
+              src="/img/logo-full.png"
+              alt={site.name}
+              width={1623}
+              height={531}
+              priority
+              className="h-8 w-auto md:h-9"
+            />
           </Link>
 
           <ul className="hidden items-center gap-1 md:flex">

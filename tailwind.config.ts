@@ -10,22 +10,22 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // Light surfaces
-        paper: "#f5f4ff",
+        // Warm light surfaces (matched to the Codexa logo)
+        paper: "#faf4ef",
         cloud: "#ffffff",
         // Text
-        ink: "#141334",
-        slate: "#4b4f7a",
-        muted: "#8a8fbb",
-        line: "rgba(20,18,60,0.09)",
-        // Vivid brand accents
-        royal: "#7c3aed",
-        violet: "#a855f7",
-        electric: "#3b82f6",
-        cyan: "#06b6d4",
-        emerald: "#10b981",
-        pink: "#ec4899",
-        amber: "#f59e0b",
+        ink: "#1f1016",
+        slate: "#5c4a52",
+        muted: "#9c8991",
+        line: "rgba(60,20,35,0.10)",
+        // Brand palette: maroon → red → orange
+        royal: "#a01b3f",    // primary maroon
+        violet: "#c42a54",   // raspberry
+        electric: "#de4a3e", // warm red
+        cyan: "#f2911e",     // orange
+        emerald: "#f4a72c",  // amber-gold
+        pink: "#e85c6a",     // coral
+        amber: "#f2911e",    // orange
       },
       fontFamily: {
         display: ["var(--font-space)", "system-ui", "sans-serif"],
@@ -41,17 +41,17 @@ const config: Config = {
         "5xl": "2.75rem",
       },
       boxShadow: {
-        glow: "0 20px 60px -18px rgba(124,58,237,0.55)",
-        "glow-cyan": "0 20px 60px -18px rgba(6,182,212,0.5)",
-        soft: "0 24px 60px -32px rgba(70,40,140,0.35)",
-        card: "0 40px 90px -50px rgba(50,30,110,0.5)",
+        glow: "0 20px 60px -18px rgba(160,27,63,0.5)",
+        "glow-cyan": "0 20px 60px -18px rgba(242,145,30,0.5)",
+        soft: "0 24px 60px -32px rgba(90,30,45,0.32)",
+        card: "0 40px 90px -50px rgba(70,20,35,0.45)",
       },
       backgroundImage: {
-        "grad-brand": "linear-gradient(120deg,#7c3aed 0%,#3b82f6 45%,#06b6d4 100%)",
-        "grad-royal": "linear-gradient(135deg,#a855f7 0%,#7c3aed 50%,#3b82f6 100%)",
-        "grad-sunset": "linear-gradient(135deg,#ec4899 0%,#a855f7 55%,#3b82f6 100%)",
-        "grad-emerald": "linear-gradient(135deg,#06b6d4 0%,#10b981 100%)",
-        "grad-candy": "linear-gradient(120deg,#f59e0b,#ec4899 40%,#a855f7 75%,#3b82f6)",
+        "grad-brand": "linear-gradient(120deg,#a01b3f 0%,#de4a3e 45%,#f2911e 100%)",
+        "grad-royal": "linear-gradient(135deg,#c42a54 0%,#a01b3f 50%,#de4a3e 100%)",
+        "grad-sunset": "linear-gradient(135deg,#f2911e 0%,#e85c6a 55%,#a01b3f 100%)",
+        "grad-emerald": "linear-gradient(135deg,#f2911e 0%,#f4a72c 100%)",
+        "grad-candy": "linear-gradient(120deg,#f2911e,#e85c6a 40%,#c42a54 75%,#a01b3f)",
       },
       keyframes: {
         float: {

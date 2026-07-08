@@ -38,13 +38,13 @@ export function Aurora() {
       </div>
 
       {/* Soft light wash so text stays readable */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.35),rgba(245,244,255,0.85)_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,0.4),rgba(250,244,239,0.85)_70%)]" />
 
       {/* Faint dot grid */}
       <div
         className="absolute inset-0 opacity-[0.5]"
         style={{
-          backgroundImage: "radial-gradient(rgba(124,58,237,0.10) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(rgba(160,27,63,0.09) 1px, transparent 1px)",
           backgroundSize: "34px 34px",
           maskImage: "radial-gradient(ellipse at center, #000 40%, transparent 85%)",
           WebkitMaskImage: "radial-gradient(ellipse at center, #000 40%, transparent 85%)",

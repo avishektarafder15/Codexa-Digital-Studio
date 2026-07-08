@@ -4,12 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 
 /**
- * Creative "liquid comet" cursor:
- *  - a crisp gradient dot that tracks instantly
- *  - a spring-lagged gradient ring
- *  - a slow, soft glow trail behind (comet tail)
- * Over [data-cursor] elements the ring blooms into a filled gradient disc
- * with an optional label; over inputs it becomes a slim I-beam.
+ * Minimal, professional cursor:
+ *  - a small solid brand dot that tracks the pointer with a light spring
+ *  - over interactive [data-cursor] elements it smoothly grows into a soft
+ *    filled brand disc with an optional label (a clear, intentional hover state)
+ *  - over inputs it becomes a slim I-beam
+ * No trailing ring or floating circle.
  */
 export function Cursor() {
   const [enabled, setEnabled] = useState(false);
@@ -19,8 +19,8 @@ export function Cursor() {
 
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  const ring = { x: useSpring(x, { stiffness: 320, damping: 28, mass: 0.5 }), y: useSpring(y, { stiffness: 320, damping: 28, mass: 0.5 }) };
-  const tail = { x: useSpring(x, { stiffness: 90, damping: 20, mass: 0.9 }), y: useSpring(y, { stiffness: 90, damping: 20, mass: 0.9 }) };
+  const sx = useSpring(x, { stiffness: 600, damping: 40, mass: 0.35 });
+  const sy = useSpring(y, { stiffness: 600, damping: 40, mass: 0.35 });
   const raf = useRef(0);
 
   useEffect(() => {
@@ -64,69 +64,48 @@ export function Cursor() {
 
   if (!enabled) return null;
 
-  const ringSize = state === "hover" ? 84 : state === "text" ? 4 : 40;
+  const size = state === "hover" ? 46 : state === "text" ? 5 : 9;
 
   return (
-    <>
-      {/* Comet glow tail */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9997] h-16 w-16 -translate-x-1/2 -translate-y-1/2 rounded-full blur-2xl"
+    <motion.div
+      aria-hidden
+      className="pointer-events-none fixed left-0 top-0 z-[9999] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+      style={{ x: sx, y: sy }}
+      animate={{
+        width: size,
+        height: state === "text" ? 24 : size,
+        borderRadius: state === "text" ? 2 : 999,
+        scale: down ? 0.8 : 1,
+      }}
+      transition={{ type: "spring", stiffness: 500, damping: 32 }}
+    >
+      <span
+        className="absolute inset-0 rounded-[inherit]"
         style={{
-          x: tail.x,
-          y: tail.y,
-          background: "radial-gradient(circle, rgba(168,85,247,0.55), rgba(6,182,212,0.25) 60%, transparent 75%)",
+          background:
+            state === "hover"
+              ? "linear-gradient(120deg,#a01b3f,#f2911e)"
+              : state === "text"
+              ? "#a01b3f"
+              : "linear-gradient(120deg,#a01b3f,#f2911e)",
+          opacity: state === "hover" ? 0.22 : 1,
         }}
-        animate={{ opacity: state === "hover" ? 0.9 : 0.6, scale: down ? 0.7 : 1 }}
       />
-
-      {/* Ring */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9998] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full"
-        style={{ x: ring.x, y: ring.y }}
-        animate={{
-          width: ringSize,
-          height: state === "text" ? 26 : ringSize,
-          borderRadius: state === "text" ? 3 : 999,
-          scale: down ? 0.85 : 1,
-        }}
-        transition={{ type: "spring", stiffness: 260, damping: 22 }}
-      >
-        <span
-          className="absolute inset-0 rounded-[inherit]"
-          style={{
-            background:
-              state === "hover"
-                ? "linear-gradient(120deg,#7c3aed,#3b82f6 55%,#06b6d4)"
-                : state === "text"
-                ? "#7c3aed"
-                : "transparent",
-            border: state === "default" ? "1.5px solid rgba(124,58,237,0.55)" : "none",
-            opacity: state === "hover" ? 0.95 : 1,
-          }}
-        />
-        <AnimatePresence>
-          {label && (
-            <motion.span
-              initial={{ opacity: 0, scale: 0.6 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.6 }}
-              className="relative z-10 text-[10px] font-semibold uppercase tracking-wider text-white"
-            >
-              {label}
-            </motion.span>
-          )}
-        </AnimatePresence>
-      </motion.div>
-
-      {/* Instant dot */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{ x, y, background: "linear-gradient(120deg,#7c3aed,#06b6d4)" }}
-        animate={{ opacity: state === "default" ? 1 : 0 }}
-      />
-    </>
+      {state === "hover" && (
+        <span className="absolute h-1.5 w-1.5 rounded-full" style={{ background: "#a01b3f" }} />
+      )}
+      <AnimatePresence>
+        {label && (
+          <motion.span
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="relative z-10 text-[10px] font-semibold uppercase tracking-wide text-[#7a1330]"
+          >
+            {label}
+          </motion.span>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }

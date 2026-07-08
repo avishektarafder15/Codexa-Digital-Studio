@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { site } from "@/lib/site";
 
@@ -48,12 +49,11 @@ export function Preloader() {
           />
           <div className="relative flex flex-col items-center gap-6">
             <motion.div
-              className="text-2xl font-semibold tracking-tight text-ink"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 12, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ delay: 0.1 }}
             >
-              {site.name}
+              <Image src="/img/logo-mark.png" alt={site.name} width={489} height={531} priority className="h-16 w-auto" />
             </motion.div>
             <div className="h-1 w-56 overflow-hidden rounded-full bg-ink/10">
               <motion.div className="h-full rounded-full bg-grad-brand" style={{ width: `${count}%` }} />
